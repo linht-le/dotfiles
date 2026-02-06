@@ -75,7 +75,7 @@ if ask "Install Zsh + Oh My Zsh?"; then
 
     CURRENT_SHELL="$(basename "$SHELL")"
     if [ "$CURRENT_SHELL" != "zsh" ]; then
-        chsh -s "$(which zsh)"
+        sudo chsh -s "$(which zsh)" "$USER"
         info "Default shell changed to zsh"
     else
         info "zsh is already default shell"
