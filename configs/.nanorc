@@ -1,0 +1,56 @@
+## === Display ===
+set linenumbers          # Show line numbers
+set constantshow         # Always show cursor position (line/col) in status bar
+set titlecolor bold,white,blue
+set promptcolor white,red
+set statuscolor bold,white,green
+set numbercolor yellow
+set keycolor bold,cyan
+set functioncolor cyan
+
+## === Editing ===
+set tabsize 4            # Tab = 4 spaces
+set tabstospaces         # Convert tabs to spaces
+set autoindent           # Auto-indent on new line
+set trimblanks           # Strip trailing whitespace on save
+set smarthome            # Home key jumps to first non-blank character
+set zap                  # Delete/Backspace removes selected text
+set afterends            # Ctrl+Right jumps to end of word instead of next word start
+
+## === Search ===
+set casesensitive        # Case-sensitive search (toggle with Alt+C during search)
+set regexp               # Use regex by default in search
+
+## === UX ===
+set mouse                # Enable mouse support for cursor placement
+set softwrap             # Soft-wrap long lines instead of truncating
+set atblanks             # Wrap at whitespace, not mid-word
+set stateflags           # Show file state flags (modified, auto-indent...) in title bar
+set indicator            # Show mini scrollbar on the right
+set minibar              # Use compact minibar instead of title bar
+set nohelp               # Hide help bar at bottom for more space (F1 to show help)
+
+## === Backup ===
+set backup               # Create backup file (~) on save
+set locking              # Lock file being edited to prevent conflicts
+
+## === Syntax Highlighting ===
+include "/usr/share/nano/*.nanorc"
+include "/usr/share/nano/extra/*.nanorc"
+
+## === Key Bindings ===
+# Ctrl+S to save (instead of Ctrl+O)
+bind ^S savefile main
+# Ctrl+Q to quit (instead of Ctrl+X)
+bind ^Q exit main
+# Ctrl+Z undo, Ctrl+Y redo
+bind ^Z undo main
+bind ^Y redo main
+# Ctrl+/ toggle comment
+bind ^/ comment main
+# F3 search (alias for Ctrl+W)
+bind F3 whereis main
+# F2 toggle line numbers
+bind F2 linenumbers main
+# F5 execute shell command
+bind F5 execute main
